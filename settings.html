@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode AI Interviewer - Settings</title>
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --card: #141416;
+      --card-hover: #1a1a1d;
+      --border: #2a2a2d;
+      --text: #fafafa;
+      --text-muted: #71717a;
+      --accent: #3b82f6;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .label-hint {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s;
+    }
+
+    textarea {
+      resize: vertical;
+      font-family: monospace;
+      min-height: 100px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-secondary {
+      background: var(--card-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .status {
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .status.success {
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .status.error {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 16px;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .history-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .history-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .history-problem {
+      font-weight: 500;
+    }
+
+    .history-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .history-verdict {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .history-verdict.STRONG_HIRE,
+    .history-verdict.HIRE {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--success);
+    }
+
+    .history-verdict.LEAN_HIRE {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+    }
+
+    .history-verdict.LEAN_NO_HIRE,
+    .history-verdict.NO_HIRE {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+    }
+
+    .links {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 20px;
+    }
+
+    .links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .links a:hover {
+      color: var(--accent);
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .inline-row .form-group {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎙️ LeetCode AI Interviewer</h1>
+    <p class="subtitle">Practice coding interviews with an AI that watches you code</p>
+
+    <!-- API Keys -->
+    <div class="card">
+      <h2>🔑 API Keys</h2>
+      <div class="form-group">
+        <label>OpenRouter API Key</label>
+        <input type="password" id="openrouterApiKey" placeholder="sk-or-...">
+      </div>
+      <div class="form-group">
+        <label>LLM Model <span class="label-hint">(OpenRouter model ID)</span></label>
+        <input type="text" id="interviewModel" placeholder="OpenRouter model ID">
+      </div>
+      <div class="form-group">
+        <label>Groq API Key <span class="label-hint">(for Whisper speech-to-text)</span></label>
+        <input type="password" id="groqApiKey" placeholder="gsk_...">
+      </div>
+      <div class="form-group">
+        <label>Inworld AI API Key <span class="label-hint">(required for voice)</span></label>
+        <input type="password" id="inworldApiKey" placeholder="Base64 encoded key">
+      </div>
+      <div id="apiStatus"></div>
+    </div>
+
+    <!-- Interview Settings -->
+    <div class="card">
+      <h2>⚙️ Interview Settings</h2>
+      <div class="form-group">
+        <label>Time Limit (minutes)</label>
+        <input type="number" id="interviewTimerMinutes" min="15" max="120" value="45">
+      </div>
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="interviewTimerWarning" checked>
+          <label>Warn when time limit is reached</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Custom System Prompt <span class="label-hint">(optional - leave blank for default)</span></label>
+        <textarea id="customPrompt" rows="6" placeholder="Leave blank to use the default harsh interviewer prompt. Or paste your own system prompt here."></textarea>
+      </div>
+    </div>
+
+    <!-- Pavlok Integration -->
+    <div class="card">
+      <h2>⚡ Pavlok Integration <span class="label-hint">(optional)</span></h2>
+      <div class="form-group">
+        <label>Pavlok API Token</label>
+        <input type="password" id="pavlokApiToken" placeholder="Your Pavlok API token">
+      </div>
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="pavlokEnabled">
+          <label>Enable Pavlok during interviews</label>
+        </div>
+      </div>
+      <div class="inline-row">
+        <div class="form-group">
+          <label>Max Zap Level (1-3)</label>
+          <input type="number" id="pavlokMaxZap" min="1" max="3" value="3">
+        </div>
+        <div class="form-group">
+          <label>Intensity Multiplier</label>
+          <input type="number" id="pavlokIntensityMultiplier" min="0.5" max="2" step="0.1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="button-row">
+      <button class="btn btn-primary" id="saveBtn">Save Settings</button>
+      <button class="btn btn-secondary" id="exportBtn">Export Data</button>
+      <button class="btn btn-secondary" id="importBtn">Import Data</button>
+      <input type="file" id="importFile" accept=".json" style="display: none;">
+    </div>
+
+    <!-- Stats -->
+    <div class="card" style="margin-top: 32px;">
+      <h2>📊 Interview Statistics</h2>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Interviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statAvg">0</div>
+          <div class="stat-label">Average Score</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTrend">-</div>
+          <div class="stat-label">Trend</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Interviews -->
+    <div class="card">
+      <h2>📝 Recent Interviews</h2>
+      <div class="history-list" id="historyList">
+        <div class="empty-state">No interviews yet. Start one on any LeetCode problem!</div>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="https://openrouter.ai/keys" target="_blank">Get OpenRouter Key →</a>
+      <a href="https://console.groq.com/keys" target="_blank">Get Groq Key →</a>
+      <a href="https://studio.inworld.ai/" target="_blank">Get Inworld Key →</a>
+      <a href="https://github.com/kalpit-S/leetcode-interviewer" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+  <script>
+    // Load settings on page load
+    async function loadSettings() {
+      try {
+        const result = await chrome.storage.local.get(['interviewer_settings']);
+        const settings = result.interviewer_settings || {};
+
+        document.getElementById('openrouterApiKey').value = settings.openrouterApiKey || '';
+        document.getElementById('interviewModel').value = settings.interviewModel || '';
+        document.getElementById('groqApiKey').value = settings.groqApiKey || '';
+        document.getElementById('inworldApiKey').value = settings.inworldApiKey || '';
+        document.getElementById('interviewTimerMinutes').value = settings.interviewTimerMinutes || 45;
+        document.getElementById('interviewTimerWarning').checked = settings.interviewTimerWarning !== false;
+        document.getElementById('customPrompt').value = settings.customPrompt || '';
+        document.getElementById('pavlokApiToken').value = settings.pavlokApiToken || '';
+        document.getElementById('pavlokEnabled').checked = settings.pavlokEnabled || false;
+        document.getElementById('pavlokMaxZap').value = settings.pavlokMaxZap || 3;
+        document.getElementById('pavlokIntensityMultiplier').value = settings.pavlokIntensityMultiplier || 1;
+      } catch (error) {
+        console.error('Error loading settings:', error);
+      }
+    }
+
+    // Save settings
+    async function saveSettings() {
+      try {
+        const settings = {
+          openrouterApiKey: document.getElementById('openrouterApiKey').value.trim(),
+          interviewModel: document.getElementById('interviewModel').value.trim(),
+          groqApiKey: document.getElementById('groqApiKey').value.trim(),
+          inworldApiKey: document.getElementById('inworldApiKey').value.trim(),
+          interviewTimerMinutes: parseInt(document.getElementById('interviewTimerMinutes').value) || 45,
+          interviewTimerWarning: document.getElementById('interviewTimerWarning').checked,
+          customPrompt: document.getElementById('customPrompt').value.trim(),
+          pavlokApiToken: document.getElementById('pavlokApiToken').value.trim(),
+          pavlokEnabled: document.getElementById('pavlokEnabled').checked,
+          pavlokMaxZap: parseInt(document.getElementById('pavlokMaxZap').value) || 3,
+          pavlokIntensityMultiplier: parseFloat(document.getElementById('pavlokIntensityMultiplier').value) || 1
+        };
+
+        await chrome.storage.local.set({ interviewer_settings: settings });
+
+        const statusEl = document.getElementById('apiStatus');
+        statusEl.className = 'status success';
+        statusEl.textContent = '✓ Settings saved!';
+        setTimeout(() => statusEl.textContent = '', 3000);
+      } catch (error) {
+        const statusEl = document.getElementById('apiStatus');
+        statusEl.className = 'status error';
+        statusEl.textContent = 'Error saving settings: ' + error.message;
+      }
+    }
+
+    // Load stats
+    async function loadStats() {
+      try {
+        const result = await chrome.storage.local.get(['interview_sessions']);
+        const sessions = result.interview_sessions || [];
+
+        document.getElementById('statTotal').textContent = sessions.length;
+
+        if (sessions.length > 0) {
+          const scores = sessions.map(s => s.grade?.overallScore || 0).filter(s => s > 0);
+          const avg = scores.length > 0 ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+          document.getElementById('statAvg').textContent = avg.toFixed(1);
+
+          // Trend
+          if (scores.length >= 6) {
+            const recent = scores.slice(-3).reduce((a, b) => a + b, 0) / 3;
+            const prev = scores.slice(-6, -3).reduce((a, b) => a + b, 0) / 3;
+            if (recent > prev + 0.5) {
+              document.getElementById('statTrend').textContent = '📈';
+            } else if (recent < prev - 0.5) {
+              document.getElementById('statTrend').textContent = '📉';
+            } else {
+              document.getElementById('statTrend').textContent = '➡️';
+            }
+          }
+        }
+
+        // History list
+        const historyList = document.getElementById('historyList');
+        if (sessions.length === 0) {
+          historyList.innerHTML = '<div class="empty-state">No interviews yet. Start one on any LeetCode problem!</div>';
+        } else {
+          const recentSessions = sessions.slice(-10).reverse();
+          historyList.innerHTML = recentSessions.map(s => {
+            const title = s.problemTitle || s.problemSlug || 'Unknown';
+            const verdict = s.grade?.verdict || 'UNKNOWN';
+            const date = new Date(s.timestamp).toLocaleDateString();
+            return `
+              <div class="history-item">
+                <div>
+                  <div class="history-problem">${title}</div>
+                  <div class="history-date">${date}</div>
+                </div>
+                <div class="history-verdict ${verdict}">${verdict.replace(/_/g, ' ')}</div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    // Export data
+    async function exportData() {
+      try {
+        const result = await chrome.storage.local.get(null);
+        const data = {
+          version: '1.0.0',
+          exportedAt: new Date().toISOString(),
+          data: result
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `leetcode-interviewer-backup-${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        alert('Error exporting data: ' + error.message);
+      }
+    }
+
+    // Import data
+    async function importData(file) {
+      try {
+        const text = await file.text();
+        const backup = JSON.parse(text);
+
+        if (!backup.data) {
+          throw new Error('Invalid backup format');
+        }
+
+        await chrome.storage.local.set(backup.data);
+        alert('Data imported successfully!');
+        loadSettings();
+        loadStats();
+      } catch (error) {
+        alert('Error importing data: ' + error.message);
+      }
+    }
+
+    // Event listeners
+    document.getElementById('saveBtn').addEventListener('click', saveSettings);
+    document.getElementById('exportBtn').addEventListener('click', exportData);
+    document.getElementById('importBtn').addEventListener('click', () => {
+      document.getElementById('importFile').click();
+    });
+    document.getElementById('importFile').addEventListener('change', (e) => {
+      if (e.target.files[0]) {
+        importData(e.target.files[0]);
+      }
+    });
+
+    // Initialize
+    loadSettings();
+    loadStats();
+  </script>
+</body>
+</html>

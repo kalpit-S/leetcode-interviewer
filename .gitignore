@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
+
+# Package files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# VRM model (large binary)
+avatar/model.vrm

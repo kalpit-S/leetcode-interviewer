@@ -1,0 +1,34 @@
+{
+  "name": "leetcode-ai-interviewer",
+  "version": "1.0.0",
+  "description": "Chrome extension that provides an AI interviewer for LeetCode practice with real-time feedback, grading, and optional Pavlok integration",
+  "main": "background.js",
+  "scripts": {
+    "bundle": "node avatar-bundle.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kalpit-S/leetcode-interviewer.git"
+  },
+  "keywords": [
+    "leetcode",
+    "interview",
+    "ai",
+    "coding",
+    "practice",
+    "chrome-extension"
+  ],
+  "author": "Kalpit S",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kalpit-S/leetcode-interviewer/issues"
+  },
+  "homepage": "https://github.com/kalpit-S/leetcode-interviewer#readme",
+  "devDependencies": {
+    "esbuild": "^0.27.2"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.4.4",
+    "three": "^0.182.0"
+  }
+}

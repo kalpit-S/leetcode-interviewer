@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode AI Interviewer",
+  "version": "1.0.0",
+  "description": "Practice coding interviews with an AI interviewer that watches you code in real-time",
+
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://openrouter.ai/*",
+    "https://api.inworld.ai/*",
+    "https://api.groq.com/*",
+    "https://api.pavlok.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["utils.js", "storage.js", "audio.js", "silero-vad.js", "clips.js", "interviewer.js", "content.js"]
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "settings.html",
+        "avatar-window.html",
+        "avatar-window.js",
+        "avatar/model.vrm"
+      ],
+      "matches": ["<all_urls>"]
+    },
+    {
+      "resources": [
+        "vad/vad-page-script.js",
+        "vad/ort.min.js",
+        "vad/bundle.min.js",
+        "vad/silero_vad.onnx",
+        "vad/vad.worklet.bundle.min.js",
+        "vad/ort-wasm-simd-threaded.wasm",
+        "vad/ort-wasm-simd.wasm",
+        "vad/ort-wasm-threaded.wasm",
+        "vad/ort-wasm.wasm",
+        "vad/ort-wasm-threaded.worker.js"
+      ],
+      "matches": ["https://leetcode.com/*"]
+    }
+  ],
+
+  "action": {
+    "default_title": "LeetCode AI Interviewer"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  }
+}
